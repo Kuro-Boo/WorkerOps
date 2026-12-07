@@ -159,7 +159,7 @@ assert.equal(fetched.length, 0);
 console.log("  ok   automatic updates on by default, owner picks the channel");
 
 // ── a version named by the operator (Admin → concierge → PIN_KEY) ──────────
-// 委託の版は Admin が配る(core-offering 3 節)。印がある間はチャンネルを見ず、その版に合わせる。
+// 委託の版は Admin が配る(core-offering 2 節)。印がある間はチャンネルを見ず、その版に合わせる。
 // 持ち主の自動更新が切れていても合わせる。戻した版を何度も試さない。名前は連絡係との約束。
 {
   const st = ownerEnv.WORKEROPS_STATE as never as ReturnType<typeof kv>;

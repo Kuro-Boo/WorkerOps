@@ -20,7 +20,7 @@
  *
  * ⚠ Service Binding も inherit で引き継ぐ(2026-10-30)。settings は束縛の props を返さないので、
  *   読んだまま送ると props の無い束縛になる。委託の app は連絡係への束縛の props で導入を名乗る
- *   (core-offering 15.3)ので、載せ直すと名乗れなくなる。inherit は entrypoint・props ごと前の版から
+ *   (core-offering-concierge 3節)ので、載せ直すと名乗れなくなる。inherit は entrypoint・props ごと前の版から
  *   引き継ぐ(試験用の口座で実測・ops/cf-binding-probe.mjs --props)。
  */
 export function filterBindings(

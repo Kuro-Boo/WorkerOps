@@ -2,6 +2,11 @@
 // WorkerOps is project-agnostic: everything app-specific is supplied via these.
 
 export interface Env {
+  /**
+   * Per-install key issued by Entamy Security (set by the installer). Attached to requests to Entamy
+   * (*.entamy.com) so they pass even when the shared Workers egress is blocked (blocked-pass.ts).
+   */
+  SECURITY_KEY?: string;
   // ── Bindings ───────────────────────────────────────────────────────────
   /** Service binding to the app Worker that WorkerOps fronts. */
   APP_SERVICE: Fetcher;

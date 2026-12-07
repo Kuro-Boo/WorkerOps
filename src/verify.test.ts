@@ -79,7 +79,7 @@ const main = async () => {
   }
 
   {
-    // 取り消しの一覧に載った版へは戻さない(billing-operations 5.3節・課題 b8bbbcbe)
+    // 取り消しの一覧に載った版へは戻さない(billing-deploy 3節・課題 b8bbbcbe)
     const t = fakeEnv(unverified({ lastGoodVersionId: "old-id", lastGoodRelease: "1.1.0" }), { ok: true, version: "1.1.0" });
     const kv = new Map([["release/billing/revoked.json", JSON.stringify(["1.1.0"])]]);
     (t.env as unknown as Record<string, unknown>).RELEASE_STORE = { get: async (k: string) => kv.get(k) ?? null };

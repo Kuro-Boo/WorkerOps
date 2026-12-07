@@ -470,7 +470,7 @@ export async function deploySignedRelease(
         await setState(env, { status: "confirmed", lastGoodVersionId: versionId, lastGoodRelease: release.manifest.version, confirmedAt: nowIso(), finishedAt: nowIso(), error: null });
         await keepGoodCode(env, config, versionId);
       } catch (error) {
-        // Not back to a revoked release (billing-operations 5.3節): a person decides then.
+        // Not back to a revoked release (billing-deploy 3節): a person decides then.
         const back = fromVersion && !(await revokedTarget(env, config.productId, current).catch(() => false)) ? fromVersion : null;
         if (back) await restoreVersion(env, client, back, `WorkerOps auto-revert ${release.manifest.version}`, config.bindingTypes);
         await env.WORKEROPS_STATE.put(failedKey(release.manifest.version), JSON.stringify({ at: nowIso(), error: errMsg(error) }));

@@ -12,6 +12,7 @@ import { OpsError } from "./util";
 import { forApp } from "./trial";
 // D1・KV への読み書きは、失敗を前提に取り直す(store-retry)。入口と WorkerEntrypoint の組み立てで env を包む。
 import { retryingHandler, withRetryingStores } from "./store-retry";
+import { useInstallKeyForEntamy } from "./blocked-pass";
 
 /**
  * The app hands its built pages to the guardian here (assets.ts). Reached only
@@ -26,6 +27,8 @@ import { retryingHandler, withRetryingStores } from "./store-retry";
 export class WorkerOpsAssets extends WorkerEntrypoint<Env> {
   constructor(ctx: ExecutionContext, env: Env) {
     super(ctx, withRetryingStores(env));
+    // Entamy の口(版の取り寄せ・Defects)へ出す要求に、導入の鍵を添える(blocked-pass.ts・security-connection 9節)。
+    useInstallKeyForEntamy(env.SECURITY_KEY);
   }
 
   async publish(
@@ -100,6 +103,7 @@ export default retryingHandler({
     env: Env,
     ctx: ExecutionContext,
   ): Promise<Response> {
+    useInstallKeyForEntamy(env.SECURITY_KEY);
     const config = loadConfig(env);
     const { pathname } = new URL(request.url);
 
@@ -128,6 +132,7 @@ export default retryingHandler({
     env: Env,
     ctx: ExecutionContext,
   ): Promise<void> {
+    useInstallKeyForEntamy(env.SECURITY_KEY);
     await runTick(env, ctx, loadConfig(env), event.scheduledTime, { everyMinute: event.cron === "* * * * *" });
   },
 });

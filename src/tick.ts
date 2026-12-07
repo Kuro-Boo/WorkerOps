@@ -5,7 +5,7 @@
  * Cloudflare's free plan allows 5 cron triggers per account. An install used two (the app every minute,
  * the guardian every two minutes), so a free account held two installs. Now the guardian's own cron
  * calls runTick (a hosting account's concierge runs the guardians of its installs itself, and its own
- * paired guardian ticks the concierge — core-offering 15.3), and the guardian passes the minute on to
+ * paired guardian ticks the concierge — core-offering-concierge 3節), and the guardian passes the minute on to
  * the app over the service binding it already has (APP_SERVICE.tick(at)), when APP_TICK is "1". The app's method is reached only through that binding —
  * a public request cannot call it.
  *

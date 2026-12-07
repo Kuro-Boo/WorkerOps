@@ -36,7 +36,7 @@ const CHANNEL_KEY = "workerops:release:channel";
  */
 export const LAST_AUTO_CHECK_KEY = "workerops:release:last_auto_check";
 /**
- * 運用者が指した版(委託・core-offering 3 節「版の更新は Admin が配る」・2026-10-24)。
+ * 運用者が指した版(委託・core-offering 2 節「版の更新は Admin が配る」・2026-10-24)。
  * 連絡係(CoreSystem/concierge)が Admin の頼みで書く/消す。ある間は、チャンネルを追わずにこの版に
  * 合わせる —— 前の版を指せば戻す(戻した版をチャンネルの自動更新が上書きしない)。消せばチャンネルへ戻る。
  */
@@ -66,7 +66,7 @@ export interface ReleaseInfo {
  * per isolate (the console polls status every few seconds).
  */
 type Declaration = { productId?: string; policy?: { auto?: boolean; channel?: ReleaseChannel }; version?: string };
-// Keyed by the app: one isolate can run the guardian of many installs (a hosting account's concierge, core-offering 15.3).
+// Keyed by the app: one isolate can run the guardian of many installs (a hosting account's concierge, core-offering-concierge 3節).
 const declared = new Map<string, { at: number; value: Declaration }>();
 export async function appDeclaration(env: Env, config: Config, fresh = false): Promise<Declaration> {
   const key = `${config.accountId}/${config.appWorkerName}`;

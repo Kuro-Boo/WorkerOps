@@ -61,7 +61,7 @@ async function revertTo(
     "run",
     `${reason}${target ? ` → ${target}` : ""}`,
   );
-  // A version on the store's revoked list is never gone back to: a person decides (billing-operations 5.3節).
+  // A version on the store's revoked list is never gone back to: a person decides (billing-deploy 3節).
   if (target && (await revokedTarget(env, config.productId, before.lastGoodRelease).catch(() => false))) {
     await appendEvent(env, auto ? "auto_revert" : "revert", "fail", `last-good release ${before.lastGoodRelease} is revoked`);
     await setState(env, {
