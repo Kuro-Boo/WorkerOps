@@ -13,6 +13,7 @@ import { forApp } from "./trial";
 // D1・KV への読み書きは、失敗を前提に取り直す(store-retry)。入口と WorkerEntrypoint の組み立てで env を包む。
 import { retryingHandler, withRetryingStores } from "./store-retry";
 import { useInstallKeyForEntamy } from "./blocked-pass";
+import { withTlsGate } from "../../../Libraries/entamy-connect/web/service/src/tls-gate";
 
 /**
  * The app hands its built pages to the guardian here (assets.ts). Reached only
@@ -96,7 +97,8 @@ export class WorkerOpsAssets extends WorkerEntrypoint<Env> {
   }
 }
 
-export default retryingHandler({
+// 入口は TLS 1.3 より古い版の要求を 426 で断る部品を通す(仕様 core-tls 5節・ops/tls-gate.test.mjs)。
+const tlsGatedEntry = retryingHandler({
   /** Front-of-app proxy + Ops endpoints. */
   async fetch(
     request: Request,
@@ -136,3 +138,5 @@ export default retryingHandler({
     await runTick(env, ctx, loadConfig(env), event.scheduledTime, { everyMinute: event.cron === "* * * * *" });
   },
 });
+
+export default withTlsGate(tlsGatedEntry);
