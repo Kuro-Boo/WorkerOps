@@ -145,6 +145,7 @@ curl https://<host>/__workerops__/api/v1/status
 WorkerOps は前段（in-path プロキシ）として、**app の公開ルートを WorkerOps に向ける**。
 
 1. `wrangler.toml` を設定：state KV（`WORKEROPS_STATE`）の id、`APP_SERVICE`＝前段化する app Worker 名、`CF_ACCOUNT_ID`、`RELEASE_SOURCE`、`HEALTH_PATH`、（任意）`MIGRATE_PATH`、公開ルート。
+   - **取得元とドメインは自分のものを入れる。** `RELEASE_SOURCE` には、app の `worker.js` を GitHub Release に添付して出す自分の repo（`owner/repo`）を、公開ルート（`[[routes]]` の `pattern`・`zone_name`）には自分のドメインを入れる。WorkerOps は既定の取得元もドメインも持たない。
 2. secret を設定：
    ```bash
    wrangler secret put CF_API_TOKEN       # Cloudflare API token (Workers Scripts:Edit + KV:Edit)
